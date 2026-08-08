@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flowforge-postgres
+    environment:
+      POSTGRES_DB: flowforge
+      POSTGRES_USER: flowforge
+      POSTGRES_PASSWORD: flowforge123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+#
+#  redis:
+#    image: redis:7-alpine
+#    container_name: flowforge-redis
+#    ports:
+#      - "6379:6379"
+#
+#  backend:
+#    build:
+#      context: ./flowforge-backend
+#      dockerfile: Dockerfile
+#    container_name: flowforge-backend
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flowforge
+#      SPRING_DATASOURCE_USERNAME: flowforge
+#      SPRING_DATASOURCE_PASSWORD: flowforge123
+#      SPRING_DATA_REDIS_HOST: redis
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#      redis:
+##        condition: service_started
+#
+#  frontend:
+#    build:
+#      context: ./flowforge-frontend
+#      dockerfile: Dockerfile
+#    container_name: flowforge-frontend
+#    ports:
+#      - "5173:5173"
+#    depends_on:
+#      - backend
+
+volumes:
+  postgres_data:

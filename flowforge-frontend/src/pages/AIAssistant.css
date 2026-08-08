@@ -1,0 +1,31 @@
+.ai-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chat-messages-body {
+  max-height: 520px;
+}
+
+.markdown-content p {
+  margin-bottom: 8px;
+}
+
+.markdown-content pre {
+  background: var(--bg-primary);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.markdown-content code {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(124, 106, 255, 0.1);
+  color: var(--accent-primary);
+  padding: 2px 4px;
+  border-radius: 4px;
+}

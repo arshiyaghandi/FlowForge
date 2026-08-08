@@ -1,0 +1,39 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: flowforge
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgresa
+    username: postgres
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:placeholder}
+            client-secret: ${GITHUB_CLIENT_SECRET:placeholder}
+            scope: user:email,repo
+app:
+  jwt:
+    secret: ${JWT_SECRET:flowforge-super-secret-key-for-jwt-signing-minimum-256-bits-long}
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000

@@ -1,0 +1,26 @@
+.project-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.repo-info-list div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.repo-info-list div:last-child {
+  border-bottom: none;
+}
+
+.docs-editor-sim {
+  border-radius: var(--radius-md);
+}

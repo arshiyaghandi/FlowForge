@@ -1,0 +1,16 @@
+appId: com.flowforge.app
+productName: FlowForge
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+mac:
+  target: dmg
+win:
+  target: nsis
+  icon: build/icon.ico
+linux:
+  target: AppImage
+  category: Development

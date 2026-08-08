@@ -1,0 +1,16 @@
+.terminal-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.terminal-tab-item.active {
+  border-bottom-color: var(--bg-primary);
+}
+
+.terminal-body {
+  line-height: 1.5;
+}
+
+.term-input {
+  caret-color: var(--accent-secondary);
+}

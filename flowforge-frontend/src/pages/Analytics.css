@@ -1,0 +1,10 @@
+.analytics-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.kpi-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

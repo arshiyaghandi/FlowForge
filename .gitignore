@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+dist-electron/
+build/
+.vite/
+
+# Java & Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment & Credentials
+.env
+.env.local
+.env.production
+tools/

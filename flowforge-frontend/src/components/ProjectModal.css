@@ -1,0 +1,214 @@
+/* ── Project Modal High-End Styling ── */
+.pm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 18, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.pm-dialog {
+  background: var(--bg-secondary, #181824);
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
+  border-radius: 16px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: auto;
+}
+
+/* Header */
+.pm-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.pm-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pm-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary, #ffffff);
+  line-height: 1.2;
+}
+
+.pm-subtitle {
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #8b8b9e);
+  margin-top: 4px;
+}
+
+.pm-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #8b8b9e);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary, #ffffff);
+}
+
+/* Form Container */
+.pm-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.pm-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pm-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pm-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+/* Grid Layout */
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.pm-col-span-2 {
+  grid-column: span 2;
+}
+
+.pm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pm-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary, #a0a0b2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pm-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-tertiary, #6c6c80);
+  pointer-events: none;
+}
+
+.pm-input {
+  width: 100%;
+  padding-left: 36px !important;
+  font-size: 0.84rem;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--bg-input, rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+  color: var(--text-primary, #ffffff);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pm-input:focus {
+  border-color: var(--accent-primary, #7c6aff);
+  box-shadow: 0 0 0 3px rgba(124, 106, 255, 0.15);
+  outline: none;
+}
+
+.pm-textarea {
+  width: 100%;
+  padding: 10px 12px !important;
+  font-size: 0.84rem;
+  border-radius: 8px;
+  background: var(--bg-input, rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+  color: var(--text-primary, #ffffff);
+  resize: vertical;
+  min-height: 60px;
+}
+
+.pm-textarea:focus {
+  border-color: var(--accent-primary, #7c6aff);
+  box-shadow: 0 0 0 3px rgba(124, 106, 255, 0.15);
+  outline: none;
+}
+
+/* Color Picker */
+.pm-color-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+}
+
+.pm-color-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.pm-color-btn:hover {
+  transform: scale(1.15);
+}
+
+.pm-color-btn.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+/* Footer */
+.pm-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,9 @@
+.settings-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tab-item.active {
+  background: var(--accent-primary-subtle);
+  color: var(--accent-primary);
+}

@@ -1,0 +1,51 @@
+.projects-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  padding: 20px;
+  min-height: 240px;
+}
+
+.project-card-header {
+  position: relative;
+}
+
+.project-color-bar {
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.project-card-title {
+  color: var(--text-primary);
+}
+
+.project-card-desc {
+  line-height: 1.4;
+}
+
+.tech-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  color: var(--text-secondary);
+}
+
+.search-wrap .search-icon-left {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-input-projects {
+  padding-left: 34px !important;
+}

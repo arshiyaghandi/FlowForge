@@ -1,0 +1,22 @@
+.notes-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.note-card {
+  background: var(--bg-card);
+  transition: all var(--transition-fast);
+}
+
+.note-card:hover {
+  border-color: var(--border-strong);
+}
+
+.note-card.active {
+  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
+}
+
+.search-input-notes {
+  padding-left: 34px !important;
+}

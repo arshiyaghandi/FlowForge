@@ -1,0 +1,47 @@
+{
+  "name": "flowforge-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FlowForge — AI Developer Operating System",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "electron:dev": "concurrently \"vite --port 5173\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@hello-pangea/dnd": "^16.6.0",
+    "@react-oauth/google": "^0.13.5",
+    "@tanstack/react-query": "^5.56.2",
+    "axios": "^1.7.7",
+    "date-fns": "^3.6.0",
+    "highlight.js": "^11.10.0",
+    "lucide-react": "^0.446.0",
+    "node-pty": "^1.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7",
+    "rehype-highlight": "^7.0.0",
+    "ws": "^8.21.3",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^10.0.4",
+    "cross-env": "^10.1.0",
+    "electron": "^43.3.0",
+    "electron-builder": "^26.15.3",
+    "vite": "^5.4.8",
+    "wait-on": "^9.1.0"
+  }
+}

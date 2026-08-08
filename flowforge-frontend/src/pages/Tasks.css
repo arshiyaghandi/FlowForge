@@ -1,0 +1,17 @@
+.tasks-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.project-select-filter {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+}
+
+.project-select-filter option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}

@@ -1,0 +1,12 @@
+.notifications-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.notif-row {
+  transition: background var(--transition-fast);
+}
+
+.notif-row:hover {
+  background: var(--bg-card-hover);
+}

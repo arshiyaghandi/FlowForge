@@ -1,0 +1,60 @@
+name: Build and Release Windows Executable
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Build Project with Maven
+        # Point to the subfolder where pom.xml lives:
+        working-directory: ./flowforge-backend
+        run: mvn clean package -DskipTests
+
+      - name: Package as Single Windows Installer (.exe)
+        working-directory: ./flowforge-backend
+        shell: powershell
+        run: |
+          # 1. Locate the built JAR file
+          $jar = Get-ChildItem -Path target/*.jar -Exclude "*sources.jar", "*javadoc.jar" | Select-Object -First 1
+          Write-Host "Found JAR: $($jar.Name)"
+
+          # 2. Build the single .exe setup installer
+          jpackage --type exe `
+            --name "FlowForge" `
+            --app-version "1.0.0" `
+            --input target/ `
+            --main-jar $jar.Name `
+            --dest dist/ `
+            --win-shortcut `
+            --win-menu
+
+      - name: Create GitHub Release and Upload .exe
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: "FlowForge ${{ github.ref_name }}"
+          draft: false
+          prerelease: false
+          files: |
+            flowforge-backend/dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

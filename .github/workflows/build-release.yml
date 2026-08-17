@@ -3,11 +3,11 @@ name: Build and Release Windows Executable
 on:
   push:
     tags:
-      - 'v*' # Triggers whenever you push a tag like v1.0.0, v1.0.1
-  workflow_dispatch: # Allows manual trigger from the GitHub Actions tab
+      - 'v*'
+  workflow_dispatch:
 
 permissions:
-  contents: write # Grants permission to create GitHub Releases
+  contents: write
 
 jobs:
   build-windows:
@@ -25,26 +25,29 @@ jobs:
           cache: 'maven'
 
       - name: Build Project with Maven
+        # Point to the subfolder where pom.xml lives:
+        working-directory: ./flowforge-backend
         run: mvn clean package -DskipTests
 
-      - name: Package Application as Windows Executable (.exe)
+      - name: Package as Single Windows Installer (.exe)
+        working-directory: ./flowforge-backend
         shell: powershell
         run: |
-          # 1. Locate the generated executable JAR file in target/
-          $jarFile = Get-ChildItem -Path target/*.jar -Exclude "*sources.jar", "*javadoc.jar" | Select-Object -First 1
-          Write-Host "Found JAR: $($jarFile.Name)"
-          
-          # 2. Package as a portable app directory containing FlowForge.exe and embedded JRE
-          jpackage --type app-image `
-            --name "FlowForge" `
-            --input target/ `
-            --main-jar $jarFile.Name `
-            --dest dist/
-          
-          # 3. Zip the entire application folder for easy distribution
-          Compress-Archive -Path dist/FlowForge -DestinationPath FlowForge-Windows-x64.zip
+          # 1. Locate the built JAR file
+          $jar = Get-ChildItem -Path target/*.jar -Exclude "*sources.jar", "*javadoc.jar" | Select-Object -First 1
+          Write-Host "Found JAR: $($jar.Name)"
 
-      - name: Create GitHub Release and Upload Binary
+          # 2. Build the single .exe setup installer
+          jpackage --type exe `
+            --name "FlowForge" `
+            --app-version "1.0.0" `
+            --input target/ `
+            --main-jar $jar.Name `
+            --dest dist/ `
+            --win-shortcut `
+            --win-menu
+
+      - name: Create GitHub Release and Upload .exe
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
@@ -52,6 +55,6 @@ jobs:
           draft: false
           prerelease: false
           files: |
-            FlowForge-Windows-x64.zip
+            flowforge-backend/dist/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
